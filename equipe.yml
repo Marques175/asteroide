@@ -72,6 +72,6 @@ publicacoes: []
 #    arquivo: nome-do-arquivo.pdf
 
 # Os logos vão na pasta patrocinadores. Aqui entra só o link, se houver.
-patrocinadores: 
+patrocinadores: []
     #nome: Influx
     #site: https://www.influx.com.br/
