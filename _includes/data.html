@@ -1,0 +1,2 @@
+{%- assign d = include.data | split: "-" -%}{%- assign m = d[1] | plus: 0 | minus: 1 -%}
+{%- if d.size == 3 and m >= 0 -%}<time datetime="{{ include.data }}">{{ d[2] | plus: 0 }} de {{ meses[m] }} de {{ d[0] }}</time>{%- endif -%}

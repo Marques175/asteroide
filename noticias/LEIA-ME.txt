@@ -1,0 +1,15 @@
+Um arquivo .md por notícia, com a data no começo do nome:
+
+    2026-09-12-torneio-interno.md
+
+Conteúdo do arquivo (copie o modelo, sem os espaços do começo):
+
+    ---
+    titulo: Título da notícia
+    resumo: Uma frase que aparece na lista de notícias.
+    ---
+
+    O texto da notícia vai aqui.
+
+A foto usa o mesmo nome: 2026-09-12-torneio-interno.jpg
+Mais fotos: 2026-09-12-torneio-interno-2.jpg, -3.jpg...

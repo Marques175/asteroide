@@ -1,0 +1,12 @@
+<ul class="redes">
+{%- for r in eq.redes -%}
+  {%- if r[1] and r[1] != "" -%}
+    {%- case r[0] -%}
+      {%- when "email" -%}<li><a href="mailto:{{ r[1] | escape }}">E-mail</a></li>
+      {%- when "youtube" -%}<li><a href="{{ r[1] | escape }}" target="_blank" rel="noopener">YouTube</a></li>
+      {%- when "tiktok" -%}<li><a href="{{ r[1] | escape }}" target="_blank" rel="noopener">TikTok</a></li>
+      {%- else -%}<li><a href="{{ r[1] | escape }}" target="_blank" rel="noopener">{{ r[0] | capitalize | escape }}</a></li>
+    {%- endcase -%}
+  {%- endif -%}
+{%- endfor -%}
+</ul>

@@ -1,169 +1,207 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Equipe Asteroide</title>
-<meta name="description" content="Equipe de robótica do 5º ano do Colégio Copacabana, em Uberlândia. Conheça a pesquisa Rios do Saber, o robô e as conquistas.">
-<meta property="og:title" content="Equipe Asteroide">
-<meta property="og:description" content="Equipe de robótica do 5º ano do Colégio Copacabana, em Uberlândia.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta name="theme-color" content="#9a3412">
-<link rel="icon" href="assets/imagens/icone.png" type="image/png">
-<link rel="stylesheet" href="assets/estilo.css">
-</head>
-<body>
-<a class="pular" href="#inicio">Pular para o conteúdo</a>
-
-<header class="barra">
-  <div class="faixa barra__interna">
-    <a class="marca" href="#inicio"><img src="assets/imagens/icone.png" width="96" height="96" alt=""><span>Equipe Asteroide</span></a>
-    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
-    <nav aria-label="Principal">
-      <ul class="menu" id="menu-principal">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#equipe">A equipe</a></li>
-        <li><a href="#conquistas">Conquistas</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="inicio">
-
+---
+layout: base
+---
+{%- include dados.html -%}
 <section class="equipe-capa">
-  
+  {% if capa != "" %}<img class="equipe-capa__foto" src="{{ capa | remove_first: "/" }}" alt="">{% endif %}
   <div class="faixa equipe-capa__interna">
-    <img src="assets/imagens/logo.png" width="240" height="240" alt="Logo da Asteroide" class="equipe-capa__simbolo">
+    {% if logo != "" %}<img class="equipe-capa__simbolo" src="{{ logo | remove_first: "/" }}" width="240" height="240" alt="Logo da {{ eq.nome | escape }}">{% endif %}
     <div class="equipe-capa__texto">
-      <p class="equipe-capa__categoria">Kids 2 — TBR</p>
-      <h1>Asteroide</h1>
-      <p class="equipe-capa__lema">Nove estudantes do 5º ano que projetaram uma escola flutuante para comunidades ribeirinhas.</p>
+      {% if eq.categoria and eq.categoria != "" %}<p class="equipe-capa__categoria">{{ eq.categoria | escape }}</p>{% endif %}
+      <h1>{{ eq.nome | escape }}</h1>
+      {% if eq.lema and eq.lema != "" %}<p class="equipe-capa__lema">{{ eq.lema | escape }}</p>{% endif %}
       <dl class="identificacao">
-        <div><dt>Onde funciona</dt><dd>Colégio Copacabana</dd></div>
-        <div><dt>Cidade</dt><dd>Uberlândia — MG</dd></div>
-        <div><dt>Desde</dt><dd>2025</dd></div>
+        {% if eq.escola and eq.escola != "" %}<div><dt>Onde funciona</dt><dd>{{ eq.escola | escape }}</dd></div>{% endif %}
+        {% if eq.cidade and eq.cidade != "" %}<div><dt>Cidade</dt><dd>{{ eq.cidade | escape }}</dd></div>{% endif %}
+        {% if eq.fundacao and eq.fundacao != "" %}<div><dt>Desde</dt><dd>{{ eq.fundacao }}</dd></div>{% endif %}
       </dl>
-      <ul class="redes"><li><a href="https://www.instagram.com/equipeasteroide" target="_blank" rel="noopener">Instagram</a></li></ul>
+      {% include redes.html %}
     </div>
   </div>
 </section>
 
+{% if eq.descricao and eq.descricao != "" %}
 <section class="secao" id="sobre">
   <div class="faixa">
     <div class="secao__cabeca"><h2>Sobre a equipe</h2></div>
-    <div class="prosa"><p>A Asteroide é a equipe de robótica do 5º ano do Colégio Copacabana, em
-Uberlândia. São nove estudantes, de 10 e 11 anos, na categoria Kids 2 do
-Torneio Brasil de Robótica (TBR). Em 2025, ela ficou em <strong>primeiro lugar em
-Mérito Científico</strong>, a categoria de pesquisa, no torneio interno do colégio.</p>
-<p>O nome quase foi “Asteroide Vermelho”. A turma gostou, mas preferiu algo mais
-curto. A ideia é que um asteroide viaja longe e causa impacto onde chega, e a
-equipe quer fazer o mesmo com a educação.</p>
-<p>Em 2026, a pesquisa é a <strong>Rios do Saber</strong>, um projeto de barcos-escola para
-crianças que vivem em áreas ribeirinhas. O trabalho começou em abril. Cada
-estudante assumiu pelo menos uma função: liderança, comunicação, pesquisa,
-engenharia, relatório ou diário de bordo.</p>
-<p>A parte difícil foi o tempo. As tarefas da escola apertaram os treinos no
-tapete de missões, e a equipe fez reuniões on-line quando não dava para se
-encontrar. Para a próxima temporada, o plano é montar o robô alguns meses
-antes.</p>
-</div>
+    <div class="prosa">{{ eq.descricao | markdownify }}</div>
   </div>
 </section>
-<section class="secao" id="projetos">
+{% endif %}
+
+{% if chaves_projetos.size > 0 %}
+<section class="secao" id="robos">
   <div class="faixa">
     <div class="secao__cabeca"><h2>Robôs e pesquisas</h2></div>
-    <article class="projeto-bloco" id="rios-do-saber"><h3>Rios do Saber</h3><p class="tipo">Mérito Científico — TBR 2026</p><div class="projeto-layout"><div class="prosa"><p>Para muitas crianças que vivem à beira dos rios, o caminho até a escola é longo e
-perigoso. Nas cheias e nas secas prolongadas ele piora, e parte delas acaba
-deixando de estudar.</p>
-<p>A equipe propôs uma escola que vai até elas: <strong>barcos que funcionam como salas de
-aula</strong>, com energia solar e internet via satélite. Cada barco receberia até 20
-estudantes. O projeto prevê também um transporte escolar com rotas organizadas e
-colete salva-vidas obrigatório.</p>
-<p>Para explicar a ideia, a turma construiu uma maquete com materiais recicláveis.
-Ela mostra o barco-escola com painéis solares no teto, o píer e as casas na
-margem do rio.</p>
-</div><aside class="painel"><h4 class="subtitulo">Ficha técnica</h4><table class="ficha">
-          <tbody>
-            <tr><th scope="row">Categoria</th><td>Mérito Científico — TBR 2026</td></tr>
-            <tr><th scope="row">Ano</th><td>2026</td></tr>
-            <tr><th scope="row">Título</th><td>Escola flutuante inteligente: Rios do Saber</td></tr>
-            <tr><th scope="row">Problema</th><td>Acesso à escola em áreas ribeirinhas</td></tr>
-            <tr><th scope="row">Proposta</th><td>Barcos-escola e transporte escolar</td></tr>
-            <tr><th scope="row">Energia</th><td>Painéis solares</td></tr>
-            <tr><th scope="row">Internet</th><td>Via satélite</td></tr>
-            <tr><th scope="row">Maquete</th><td>Papelão, garrafas PET, EVA e tinta acrílica</td></tr>
-          </tbody>
-        </table></aside></div><div class="fotos"><figure><img src="assets/imagens/maquete-pronta.jpg" alt="Maquete com barco-escola branco, painel solar no teto, píer de madeira e casas na margem do rio"><figcaption>A maquete pronta, com o painel solar no teto do barco.</figcaption></figure><figure><img src="assets/imagens/maquete-pier.jpg" alt="Detalhe da maquete com o píer, a canoa e as casas ribeirinhas"><figcaption>O píer e as casas da margem.</figcaption></figure><figure><img src="assets/imagens/barco-antes-da-pintura.jpg" alt="Mãos segurando o barco de papelão ainda sem pintura"><figcaption>O barco antes da pintura.</figcaption></figure></div></article><article class="projeto-bloco" id="robo-vincibot"><h3>Robô VinciBot</h3><p class="tipo">Robô de missões — temporada 2026</p><div class="projeto-layout"><div class="prosa"><p>É o robô que a equipe programa para cumprir as missões no tapete de competição.
-Em junho, a turma escolheu uma dupla para operar o robô na pista e outra para
-programar.</p>
-<p>Em agosto, a equipe montou a pista de testes com a ajuda do professor Daniel e
-fez a calibração. Segundo o relatório da equipe, o robô ficou estável nos treinos
-daquele mês.</p>
-</div><aside class="painel"><h4 class="subtitulo">Ficha técnica</h4><table class="ficha">
-          <tbody>
-            <tr><th scope="row">Categoria</th><td>Robô de missões — VinciBot</td></tr>
-            <tr><th scope="row">Ano</th><td>2026</td></tr>
-            <tr><th scope="row">Kit</th><td>VinciBot</td></tr>
-            <tr><th scope="row">Programação</th><td>Em blocos</td></tr>
-            <tr><th scope="row">Operação na pista</th><td>2 estudantes</td></tr>
-            <tr><th scope="row">Programação de pista</th><td>2 estudantes</td></tr>
-          </tbody>
-        </table></aside></div></article>
+    <div class="projetos">
+    {% for chave in chaves_projetos %}
+      {%- assign caminho = chave | split: "~~" | last -%}
+      {%- assign pj = site.pages | where: "path", caminho | first -%}
+      {%- include fotos-da-pagina.html pagina=pj -%}
+      <a class="projeto" href="{{ pj.url | remove_first: "/" | uri_escape }}">
+        {% if foto != "" %}<img class="projeto__foto" src="{{ foto | remove_first: "/" | uri_escape }}" alt="" loading="lazy" decoding="async">{% else %}<span class="projeto__vazio"></span>{% endif %}
+        <span class="projeto__corpo">
+          <span class="projeto__nome">{{ pj.nome | default: pj.name | escape }}</span>
+          <span class="projeto__meta">{% if pj.tipo %}<span class="marcador">{{ pj.tipo | escape }}</span>{% endif %}{% if pj.ano %}<span>{{ pj.ano }}</span>{% endif %}</span>
+          <span class="projeto__resumo">{% if pj.resumo %}{{ pj.resumo | escape }}{% else %}{{ pj.content | markdownify | split: "</p>" | first | strip_html | strip | truncate: 220, "…" }}{% endif %}</span>
+        </span>
+      </a>
+    {% endfor %}
+    </div>
   </div>
 </section>
+{% endif %}
+
+{% if eq.supervisao.size > 0 or eq.estudantes and eq.estudantes != "" %}
 <section class="secao" id="equipe">
   <div class="faixa">
     <div class="secao__cabeca"><h2>A equipe</h2></div>
-    <p class="turma"><b>9</b> estudantes do 5º ano</p>
+    {% if eq.estudantes and eq.estudantes != "" %}
+      {%- assign est = eq.estudantes | append: "" -%}
+      {%- assign qtd = est | split: " " | first -%}
+      {%- assign num = qtd | plus: 0 -%}
+      <p class="turma">{% if num > 0 %}<b>{{ qtd }}</b> {{ est | remove_first: qtd | strip | default: "estudantes" | escape }}{% else %}{{ est | escape }}{% endif %}</p>
+    {% endif %}
+    {% if eq.supervisao.size > 0 %}
     <h3 class="subtitulo">Supervisão</h3>
     <ul class="pessoas">
+    {% for linha in eq.supervisao %}
+      {%- assign nome = linha | split: " - " | first | strip -%}
+      {%- assign marca = nome | append: " - " -%}
+      {%- assign funcao = linha | remove_first: marca | strip -%}
+      {%- if funcao == nome -%}{%- assign funcao = "" -%}{%- endif -%}
+      {%- assign procura = nome | slugify: "latin" -%}
+      {%- assign retrato = "" -%}
+      {%- for f in fotos_pessoas -%}
+        {%- assign base = f.basename | slugify: "latin" -%}
+        {%- if base contains procura -%}{%- assign retrato = f.path -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign nomes = nome | split: " " %}
       <li class="pessoa">
-        <span class="pessoa__vazio" aria-hidden="true">DA</span>
-        <b>Daniel Almeida</b>
-        <span class="funcao">Professor e técnico da equipe</span>
+        {% if retrato != "" %}<img src="{{ retrato | remove_first: "/" | uri_escape }}" alt="{{ nome | escape }}" loading="lazy">{% else %}<span class="pessoa__vazio" aria-hidden="true">{{ nomes[0] | slice: 0 }}{{ nomes[1] | slice: 0 }}</span>{% endif %}
+        <b>{{ nome | escape }}</b>
+        {% if funcao != "" %}<span class="funcao">{{ funcao | escape }}</span>{% endif %}
       </li>
-      <li class="pessoa">
-        <span class="pessoa__vazio" aria-hidden="true">AM</span>
-        <b>Ariosvaldo Marques Jatobá</b>
-        <span class="funcao">Mentor, professor de Matemática</span>
-      </li>
+    {% endfor %}
     </ul>
+    {% endif %}
   </div>
 </section>
+{% endif %}
+
+{% if eq.conquistas.size > 0 %}
 <section class="secao" id="conquistas">
   <div class="faixa">
     <div class="secao__cabeca"><h2>Conquistas</h2></div>
     <table class="registros">
       <thead><tr><th scope="col">Ano</th><th scope="col">Competição</th><th scope="col">Resultado</th></tr></thead>
       <tbody>
+      {% for c in eq.conquistas %}
         <tr>
-          <td class="ano">2025</td>
-          <td>Torneio Interno de Robótica do Colégio Copacabana<br><span style="color:var(--tinta-3);font-size:.875rem">Uberlândia, MG</span></td>
-          <td class="resultado">1º lugar em Mérito Científico</td>
+          <td class="ano">{{ c.ano }}</td>
+          <td>{{ c.evento | escape }}{% if c.local and c.local != "" %}<span class="local">{{ c.local | escape }}</span>{% endif %}</td>
+          <td class="resultado">{{ c.resultado | escape }}</td>
         </tr>
+      {% endfor %}
       </tbody>
     </table>
   </div>
 </section>
+{% endif %}
 
-</main>
+{% if eq.publicacoes.size > 0 or pdfs.size > 0 %}
+<section class="secao" id="trabalhos">
+  <div class="faixa">
+    <div class="secao__cabeca"><h2>Publicações</h2></div>
+    <ul class="trabalhos">
+    {%- assign cadastrados = "" -%}
+    {% for p in eq.publicacoes %}
+      {%- capture cadastrados -%}{{ cadastrados }}|{{ p.arquivo }}|{%- endcapture -%}
+      <li>{% if p.autores %}{{ p.autores | escape }} {% endif %}<span class="titulo">{{ p.titulo | escape }}</span>.{% if p.veiculo %} <span class="fonte">{{ p.veiculo | escape }}</span>.{% endif %}{% if p.tipo %} {{ p.tipo | escape }}.{% endif %}{% if p.ano %} <span class="ano">{{ p.ano }}</span>.{% endif %}
+      {%- if p.arquivo and p.arquivo != "" %} <a href="publicacoes/{{ p.arquivo | uri_escape }}">Ler o PDF</a>{% endif %}
+      {%- if p.link and p.link != "" %} <a href="{{ p.link | escape }}" target="_blank" rel="noopener">Acessar</a>{% endif %}</li>
+    {% endfor %}
+    {% for f in pdfs %}
+      {%- capture este -%}|{{ f.name }}|{%- endcapture -%}
+      {%- unless cadastrados contains este %}<li><span class="titulo">{{ f.basename | escape }}</span>. <a href="{{ f.path | remove_first: "/" | uri_escape }}">Ler o PDF</a></li>{% endunless -%}
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
-<footer class="rodape">
-  <div class="faixa rodape__grade">
-    <div>
-      <h2>Equipe Asteroide</h2>
-      <p class="rodape__texto">Equipe de robótica do 5º ano do Colégio Copacabana, em Uberlândia, Minas Gerais.</p>
-    </div>
-    <div>
-      <h2>Acompanhe a equipe</h2>
-      <ul><li><a href="https://www.instagram.com/equipeasteroide" target="_blank" rel="noopener">@equipeasteroide no Instagram</a></li></ul>
+{% if chaves_noticias.size > 0 %}
+<section class="secao" id="noticias">
+  <div class="faixa">
+    <div class="secao__cabeca"><h2>Notícias da equipe</h2></div>
+    <ul class="noticias">
+    {% for chave in chaves_noticias %}
+      {%- assign par = chave | split: "~~" -%}
+      {%- assign quando = par[0] -%}
+      {%- assign n = site.pages | where: "path", par[1] | first -%}
+      <li class="noticia">
+        <div>{% include data.html data=quando %}</div>
+        <div>
+          <h3><a href="{{ n.url | remove_first: "/" | uri_escape }}">{{ n.titulo | default: n.name | escape }}</a></h3>
+          {% if n.resumo %}<p>{{ n.resumo | escape }}</p>{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if fotos_galeria.size > 0 %}
+<section class="secao" id="galeria">
+  <div class="faixa">
+    <div class="secao__cabeca"><h2>Galeria</h2></div>
+    {%- assign albuns = "" | split: "" -%}
+    {%- assign soltas = "" | split: "" -%}
+    {%- for f in fotos_galeria -%}
+      {%- assign pasta = f.path | split: "/" -%}
+      {%- if pasta.size > 3 -%}{%- assign albuns = albuns | push: pasta[2] -%}{%- else -%}{%- assign soltas = soltas | push: f -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign albuns = albuns | uniq -%}
+    {% for a in albuns %}
+      {%- assign fotos = "" | split: "" -%}
+      {%- for f in fotos_galeria -%}
+        {%- assign pasta = f.path | split: "/" -%}
+        {%- if pasta.size > 3 and pasta[2] == a -%}{%- assign fotos = fotos | push: f -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign titulo_album = a -%}
+      {%- assign antes = a | split: "_" | first -%}
+      {%- assign numero = antes | plus: 0 -%}
+      {%- if numero > 0 and antes != a and antes.size < 4 -%}{%- assign marca = antes | append: "_" -%}{%- assign titulo_album = a | remove_first: marca -%}{%- endif -%}
+      <div class="album"><h3 class="album__titulo">{{ titulo_album | escape }}</h3>
+      {% include galeria.html fotos=fotos alt=titulo_album %}</div>
+    {% endfor %}
+    {% if soltas.size > 0 %}
+      <div class="album">{% if albuns.size > 0 %}<h3 class="album__titulo">Outras fotos</h3>{% endif %}
+      {% include galeria.html fotos=soltas alt="Galeria da equipe" %}</div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if eq.patrocinadores.size > 0 or logos_apoio.size > 0 %}
+<section class="secao" id="apoio">
+  <div class="faixa">
+    <div class="secao__cabeca"><h2>Quem apoia a equipe</h2></div>
+    <div class="apoio">
+    {%- assign com_logo = "" -%}
+    {% for f in logos_apoio %}
+      {%- assign chave_logo = f.basename | slugify: "latin" -%}
+      {%- capture com_logo -%}{{ com_logo }}|{{ chave_logo }}|{%- endcapture -%}
+      {%- assign link = "" -%}
+      {%- for p in eq.patrocinadores -%}{%- assign s = p.nome | slugify: "latin" -%}{%- if s == chave_logo and p.site and p.site != "" -%}{%- assign link = p.site -%}{%- endif -%}{%- endfor -%}
+      {% if link != "" %}<a href="{{ link | escape }}" target="_blank" rel="noopener">{% else %}<span>{% endif %}<img src="{{ f.path | remove_first: "/" | uri_escape }}" alt="{{ f.basename | escape }}">{% if link != "" %}</a>{% else %}</span>{% endif %}
+    {% endfor %}
+    {% for p in eq.patrocinadores %}
+      {%- assign s = p.nome | slugify: "latin" -%}{%- capture este -%}|{{ s }}|{%- endcapture -%}
+      {%- unless com_logo contains este -%}{% if p.site and p.site != "" %}<a href="{{ p.site | escape }}" target="_blank" rel="noopener">{{ p.nome | escape }}</a>{% else %}<span>{{ p.nome | escape }}</span>{% endif %}{%- endunless -%}
+    {% endfor %}
     </div>
   </div>
-</footer>
-
-<script src="assets/site.js"></script>
-</body>
-</html>
+</section>
+{% endif %}

@@ -1,0 +1,16 @@
+{%- comment -%} Fotos com o mesmo nome do arquivo .md: nome.jpg, nome-2.jpg... {%- endcomment -%}
+{%- assign p = include.pagina -%}
+{%- assign inicio = p.path | prepend: "/" | split: "." -%}
+{%- assign inicio = inicio | first -%}
+{%- assign inicio_extra = inicio | append: "-" -%}
+{%- assign foto = "" -%}
+{%- assign extras = "" | split: "" -%}
+{%- for f in arquivos -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- if tipos_imagem contains ext -%}
+    {%- assign base = f.path | split: "." | first -%}
+    {%- assign corte = base | slice: 0, inicio_extra.size -%}
+    {%- if base == inicio -%}{%- assign foto = f.path -%}
+    {%- elsif corte == inicio_extra -%}{%- assign extras = extras | push: f -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

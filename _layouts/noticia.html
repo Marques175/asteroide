@@ -1,0 +1,17 @@
+---
+layout: base
+---
+{%- include dados.html -%}
+{%- include fotos-da-pagina.html pagina=page -%}
+{%- assign quando = page.name | slice: 0, 10 -%}
+{%- if page.data -%}{%- assign quando = page.data | date: "%Y-%m-%d" -%}{%- endif -%}
+<article class="secao secao--primeira">
+  <div class="faixa"><div class="artigo">
+    <h1>{{ page.titulo | default: page.name | escape }}</h1>
+    <p class="artigo__data">{% include data.html data=quando %}</p>
+    {% if foto != "" %}<img class="artigo-capa" src="{{ raiz }}{{ foto | remove_first: "/" | uri_escape }}" alt="{{ page.titulo | escape }}">{% endif %}
+    <div class="prosa">{{ content }}</div>
+    {% if extras.size > 0 %}<div class="mais-fotos">{% include galeria.html fotos=extras alt=page.titulo %}</div>{% endif %}
+    <p class="voltar"><a class="botao botao--vazado" href="{{ raiz }}index.html#noticias">Voltar para as notícias</a></p>
+  </div></div>
+</article>

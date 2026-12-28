@@ -1,0 +1,41 @@
+{%- comment -%} Prepara os dados usados em todas as páginas. {%- endcomment -%}
+{%- assign eq = site.data.equipe -%}
+{%- assign partes = page.url | split: "/" -%}
+{%- assign raiz = "" -%}
+{%- for p in partes offset: 2 -%}{%- assign raiz = raiz | append: "../" -%}{%- endfor -%}
+{%- assign tipos_imagem = ".jpg,.jpeg,.png,.webp,.gif,.svg" | split: "," -%}
+{%- assign logo = "" -%}{%- assign capa = "" -%}
+{%- assign fotos_galeria = "" | split: "" -%}
+{%- assign fotos_pessoas = "" | split: "" -%}
+{%- assign logos_apoio = "" | split: "" -%}
+{%- assign pdfs = "" | split: "" -%}
+{%- assign arquivos = site.static_files | sort: "path" -%}
+{%- for f in arquivos -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- assign pasta = f.path | split: "/" -%}
+  {%- if tipos_imagem contains ext -%}
+    {%- if pasta.size == 2 and f.basename == "logo" -%}{%- assign logo = f.path -%}{%- endif -%}
+    {%- if pasta.size == 2 and f.basename == "capa" -%}{%- assign capa = f.path -%}{%- endif -%}
+    {%- if pasta[1] == "galeria" -%}{%- assign fotos_galeria = fotos_galeria | push: f -%}{%- endif -%}
+    {%- if pasta[1] == "supervisao" -%}{%- assign fotos_pessoas = fotos_pessoas | push: f -%}{%- endif -%}
+    {%- if pasta[1] == "patrocinadores" -%}{%- assign logos_apoio = logos_apoio | push: f -%}{%- endif -%}
+  {%- elsif ext == ".pdf" and pasta[1] == "publicacoes" -%}{%- assign pdfs = pdfs | push: f -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign chaves_projetos = "" | split: "" -%}
+{%- assign chaves_noticias = "" | split: "" -%}
+{%- for p in site.pages -%}
+  {%- if p.layout == "projeto" -%}
+    {%- assign ano = p.ano | default: 0 -%}{%- assign ano = 9999 | minus: ano -%}
+    {%- capture chave -%}{{ ano }}~~{{ p.path }}{%- endcapture -%}
+    {%- assign chaves_projetos = chaves_projetos | push: chave -%}
+  {%- elsif p.layout == "noticia" -%}
+    {%- assign quando = p.name | slice: 0, 10 -%}
+    {%- if p.data -%}{%- assign quando = p.data | date: "%Y-%m-%d" -%}{%- endif -%}
+    {%- capture chave -%}{{ quando }}~~{{ p.path }}{%- endcapture -%}
+    {%- assign chaves_noticias = chaves_noticias | push: chave -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign chaves_projetos = chaves_projetos | sort -%}
+{%- assign chaves_noticias = chaves_noticias | sort | reverse -%}
+{%- assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}

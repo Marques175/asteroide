@@ -1,0 +1,13 @@
+ANTES DE ENVIAR FOTO: o site e o repositório são públicos. Só use foto em que
+apareça criança se os responsáveis autorizaram por escrito. Uma foto apagada
+continua no histórico do repositório. Fotos tiradas pelo celular podem guardar
+o local onde foram feitas; a cópia recebida pelo WhatsApp costuma vir sem isso
+e já é mais leve.
+
+Fotos soltas aqui aparecem na galeria. Para separar por ocasião, crie uma
+subpasta: o nome dela vira o título do álbum.
+
+    Torneio Interno 2026/chegada.jpg
+
+Para escolher a ordem, comece o nome com número: 01_Torneio Interno 2026.
+O "01_" não aparece no site. Formatos aceitos: jpg, png, webp e gif.

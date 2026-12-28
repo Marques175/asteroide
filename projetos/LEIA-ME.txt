@@ -1,0 +1,17 @@
+Um arquivo .md por robô ou pesquisa. O mais fácil é copiar um dos que já estão
+aqui. Modelo (sem os espaços do começo):
+
+    ---
+    nome: Nome do projeto
+    tipo: Mérito Científico — TBR 2027
+    ano: 2027
+    specs:
+      Tema: Tema do projeto
+      Qualquer rótulo: Qualquer valor
+    ---
+
+    O texto do projeto vai aqui.
+
+As fotos usam o mesmo nome do arquivo .md:
+    2027-meu-projeto.jpg      foto principal
+    2027-meu-projeto-2.jpg    fotos extras

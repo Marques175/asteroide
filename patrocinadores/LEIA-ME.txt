@@ -1,0 +1,5 @@
+Um logo por apoiador. O nome do arquivo vira o nome no site:
+
+    Empresa Exemplo.png
+
+Para o logo virar link, cadastre o mesmo nome em "patrocinadores" no equipe.yml.

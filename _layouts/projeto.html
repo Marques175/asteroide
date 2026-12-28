@@ -1,0 +1,35 @@
+---
+layout: base
+---
+{%- include dados.html -%}
+{%- include fotos-da-pagina.html pagina=page -%}
+<section class="equipe-capa">
+  <div class="faixa equipe-capa__interna equipe-capa__interna--curta">
+    <div class="equipe-capa__texto">
+      <p class="equipe-capa__categoria">{{ page.tipo | default: eq.nome | escape }}</p>
+      <h1>{{ page.nome | default: page.name | escape }}</h1>
+    </div>
+  </div>
+</section>
+<section class="secao secao--primeira">
+  <div class="faixa projeto-layout">
+    <div>
+      {% if foto != "" %}<img class="artigo-capa" src="{{ raiz }}{{ foto | remove_first: "/" | uri_escape }}" alt="{{ page.nome | escape }}">{% endif %}
+      <div class="prosa">{{ content }}</div>
+      {% if extras.size > 0 %}<div class="mais-fotos">{% include galeria.html fotos=extras alt=page.nome %}</div>{% endif %}
+    </div>
+    <aside>
+      <div class="painel">
+        <h2 class="painel__titulo">Ficha técnica</h2>
+        <table class="ficha"><tbody>
+          {% if page.tipo %}<tr><th scope="row">Categoria</th><td>{{ page.tipo | escape }}</td></tr>{% endif %}
+          {% if page.ano %}<tr><th scope="row">Ano</th><td>{{ page.ano }}</td></tr>{% endif %}
+          {% if page.status %}<tr><th scope="row">Situação</th><td>{{ page.status | escape }}</td></tr>{% endif %}
+          {% for s in page.specs %}<tr><th scope="row">{{ s[0] | escape }}</th><td>{{ s[1] | escape }}</td></tr>
+          {% endfor %}
+        </tbody></table>
+      </div>
+      <p class="voltar"><a class="botao botao--vazado" href="{{ raiz }}index.html#robos">Ver tudo da {{ eq.nome | escape }}</a></p>
+    </aside>
+  </div>
+</section>

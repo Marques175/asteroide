@@ -1,0 +1,6 @@
+Fotos das pessoas ADULTAS que acompanham a equipe, e só de quem concordou em
+aparecer. Não coloque foto de estudante aqui.
+
+O nome da pessoa precisa estar no nome do arquivo, igual ao do equipe.yml:
+
+    Daniel Almeida.jpg

@@ -1,0 +1,14 @@
+# Configuração do site. Para mudar o conteúdo, edite o equipe.yml e as pastas.
+# Não é preciso mexer aqui.
+theme: null
+data_dir: "."
+exclude:
+  - README.md
+  - equipe.yml
+  - assets/imagens
+  - "**/LEIA-ME.txt"
+defaults:
+  - scope: { path: "projetos" }
+    values: { layout: projeto }
+  - scope: { path: "noticias" }
+    values: { layout: noticia }

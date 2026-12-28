@@ -1,0 +1,5 @@
+<div class="galeria" data-galeria>
+{%- for f in include.fotos %}
+  <button type="button" data-item><img src="{{ raiz }}{{ f.path | remove_first: "/" | uri_escape }}" alt="{{ include.alt | escape }}, foto {{ forloop.index }}" loading="lazy" decoding="async"></button>
+{%- endfor %}
+</div>

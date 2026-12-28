@@ -1,0 +1,3 @@
+PDFs de artigos e resumos. Cada PDF aparece na página com o nome do arquivo.
+Para mostrar título, autores e ano, cadastre em "publicacoes" no equipe.yml.
+Confira antes se o PDF não traz nome completo ou foto de estudante.

@@ -1,0 +1,68 @@
+{%- include dados.html -%}
+{%- assign titulo = page.titulo | default: page.nome -%}
+{%- capture nome_site -%}Equipe {{ eq.nome }}{%- endcapture -%}
+{%- capture resumo -%}{{ eq.lema }}{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if titulo %}{{ titulo | escape }} — {% endif %}{{ nome_site | escape }}</title>
+<meta name="description" content="{{ page.resumo | default: resumo | escape }}">
+<meta property="og:title" content="{% if titulo %}{{ titulo | escape }} — {% endif %}{{ nome_site | escape }}">
+<meta property="og:description" content="{{ page.resumo | default: resumo | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="{{ eq.cor }}">
+{% if logo != "" %}<link rel="icon" href="{{ raiz }}{{ logo | remove_first: "/" }}">{% endif %}
+<link rel="stylesheet" href="{{ raiz }}assets/estilo.css">
+</head>
+<body style="--equipe:{{ eq.cor | default: "#9a3412" }}">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="barra">
+  <div class="faixa barra__interna">
+    <a class="marca" href="{{ raiz }}index.html">{% if logo != "" %}<img src="{{ raiz }}{{ logo | remove_first: "/" }}" width="28" height="28" alt="">{% endif %}<span>{{ nome_site | escape }}</span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    <nav aria-label="Principal">
+      {%- if raiz == "" %}{% assign casa = "" %}{% else %}{% capture casa %}{{ raiz }}index.html{% endcapture %}{% endif %}
+      <ul class="menu" id="menu-principal">
+        {% if eq.descricao and eq.descricao != "" %}<li><a href="{{ casa }}#sobre">Sobre</a></li>{% endif %}
+        {% if chaves_projetos.size > 0 %}<li><a href="{{ casa }}#robos">Projetos</a></li>{% endif %}
+        {% if eq.supervisao.size > 0 or eq.estudantes and eq.estudantes != "" %}<li><a href="{{ casa }}#equipe">A equipe</a></li>{% endif %}
+        {% if eq.conquistas.size > 0 %}<li><a href="{{ casa }}#conquistas">Conquistas</a></li>{% endif %}
+        {% if eq.publicacoes.size > 0 or pdfs.size > 0 %}<li><a href="{{ casa }}#trabalhos">Publicações</a></li>{% endif %}
+        {% if chaves_noticias.size > 0 %}<li><a href="{{ casa }}#noticias">Notícias</a></li>{% endif %}
+        {% if fotos_galeria.size > 0 %}<li><a href="{{ casa }}#galeria">Galeria</a></li>{% endif %}
+      </ul>
+    </nav>
+  </div>
+</header>
+{% if raiz != "" %}
+<nav class="trilha" aria-label="Onde você está">
+  <div class="faixa trilha__interna">
+    <a href="{{ raiz }}index.html">{{ eq.nome | escape }}</a><span class="trilha__sep" aria-hidden="true">›</span>
+    <span class="trilha__atual" aria-current="page">{{ titulo | escape }}</span>
+  </div>
+</nav>
+{% endif %}
+<main id="conteudo">
+{{ content }}
+</main>
+
+<footer class="rodape">
+  <div class="faixa rodape__grade">
+    <div>
+      <h2>{{ nome_site | escape }}</h2>
+      <p class="rodape__texto">{{ eq.escola | escape }}{% if eq.escola and eq.escola != "" and eq.cidade and eq.cidade != "" %}, {% endif %}{{ eq.cidade | escape }}</p>
+    </div>
+    <div>
+      <h2>Acompanhe a equipe</h2>
+      {% include redes.html %}
+    </div>
+  </div>
+</footer>
+
+<script src="{{ raiz }}assets/site.js"></script>
+</body>
+</html>
