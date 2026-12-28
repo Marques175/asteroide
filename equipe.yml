@@ -7,10 +7,10 @@
 # Um campo vazio ("") simplesmente não aparece na página.
 
 nome: Asteroide
-categoria: Kids 2 — TBR
+categoria: Midlle 1 — TBR
 escola: Colégio Copacabana
 cidade: Uberlândia — MG
-lema: Nove estudantes do 5º ano que projetaram uma escola flutuante para comunidades ribeirinhas.
+lema: Estudantes do 6º ano.
 fundacao: 2025
 
 # Cor da equipe, usada nos destaques da página.
@@ -20,32 +20,26 @@ cor: "#9a3412"
 # começo de cada linha. Uma linha em branco separa os parágrafos.
 # **assim** fica em negrito.
 descricao: |
-  A Asteroide é a equipe de robótica do 5º ano do Colégio Copacabana, em
-  Uberlândia. São nove estudantes, de 10 e 11 anos, na categoria Kids 2 do
-  Torneio Brasil de Robótica (TBR). Em 2025, ela ficou em **primeiro lugar em
-  Mérito Científico**, a categoria de pesquisa, no torneio interno do colégio.
+  A Asteroide é a equipe de robótica do 6º ano do Colégio Copacabana, em
+  Uberlândia. São dez estudantes, de 11 e 12 anos, na categoria Midlle 1 do
+  Torneio Brasil de Robótica (TBR). Em 2025 e 2026, ela ficou em **primeiro lugar em
+  Mérito Científico categoria Kids 2**, a categoria de pesquisa, no torneio interno do colégio.
 
   O nome quase foi “Asteroide Vermelho”. A turma gostou, mas preferiu algo mais
   curto. A ideia é que um asteroide viaja longe e causa impacto onde chega, e a
   equipe quer fazer o mesmo com a educação.
 
-  Em 2026, a pesquisa é a **Rios do Saber**, um projeto de barcos-escola para
-  crianças que vivem em áreas ribeirinhas. O trabalho começou em abril. Cada
-  estudante assumiu pelo menos uma função: liderança, comunicação, pesquisa,
-  engenharia, relatório ou diário de bordo.
+  Em 2026, a pesquisa foi **Rios do Saber**, um projeto de barcos-escola para
+  crianças que vivem em áreas ribeirinhas. 
 
-  A parte difícil foi o tempo. As tarefas da escola apertaram os treinos no
-  tapete de missões, e a equipe fez reuniões on-line quando não dava para se
-  encontrar. Para a próxima temporada, o plano é montar o robô alguns meses
-  antes.
-
+  
 # Outras redes possíveis: youtube, facebook, tiktok, site.
 redes:
   instagram: "https://www.instagram.com/equipeasteroide"
   email: ""
 
 # Só a quantidade. Não escreva nome de estudante.
-estudantes: 9 estudantes do 5º ano
+estudantes: 10 estudantes do 6º ano
 
 # Só pessoas adultas que concordaram em aparecer: Nome - Função
 supervisao:
@@ -58,6 +52,13 @@ conquistas:
     evento: Torneio Interno de Robótica do Colégio Copacabana
     local: Uberlândia, MG
     resultado: 1º lugar em Mérito Científico
+    categoria: Kids 2
+
+  - ano: 2026
+    evento: Torneio Interno de Robótica do Colégio Copacabana
+    local: Uberlândia, MG
+    resultado: 1º lugar em Mérito Científico
+    categoria: Kids 2
 
 # Artigos e resumos. Apague o [] e siga o modelo. O PDF vai na pasta publicacoes.
 publicacoes: []
