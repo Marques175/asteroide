@@ -74,4 +74,4 @@ publicacoes: []
 # Os logos vão na pasta patrocinadores. Aqui entra só o link, se houver.
 patrocinadores: 
    - nome: Influx
-   - link: https://www.influx.com.br
+   - site: https://www.influx.com.br
